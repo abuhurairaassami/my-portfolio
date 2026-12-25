@@ -634,7 +634,7 @@ html.theme-switching .about-photo{animation:aboutFlyIn 1.12s cubic-bezier(.16,.8
   body,.hero,header,.hero-glow,.hero-photo img,.about-photo,.about-photo img{transition:none}
 }
 </style>
-</head>
+<!-- Meta Pixel portfolio 1474655051003487 --><script>(function(){if(window.__portfolioPixelInstalled)return;window.__portfolioPixelInstalled=true;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1474655051003487');if(!window.__portfolioPageViewSent){window.__portfolioPageViewSent=true;fbq('track','PageView',{site:'portfolio'});}window.__portfolioEventId=function(p){return p+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);};window.__portfolioTrackLead=function(t){if(typeof fbq==='function')fbq('track','Lead',{site:'portfolio',content_name:t||'Portfolio form'},{eventID:window.__portfolioEventId('portfolio-lead')});};})();</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1474655051003487&ev=PageView&noscript=1"/></noscript></head>
 <body>
 <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
@@ -1812,7 +1812,7 @@ html.theme-switching .about-photo{animation:aboutFlyIn 1.12s cubic-bezier(.16,.8
       }).then(function(res){
         return res.json().catch(function(){return {};}).then(function(data){
           if(res.ok&&(data.success===true||data.success==='true'||!data.message||/success/i.test(String(data.message||'')))){
-            if(successBox){successBox.style.display='block';successBox.scrollIntoView({behavior:'smooth',block:'nearest'});}
+            if(successBox){successBox.style.display='block';if(window.__portfolioTrackLead)window.__portfolioTrackLead('Portfolio form');successBox.scrollIntoView({behavior:'smooth',block:'nearest'});}
             showToast('Sent to Gmail ✓');
             f.reset();
           }else{throw new Error('send failed');}
@@ -2109,5 +2109,5 @@ html.theme-switching .about-photo{animation:aboutFlyIn 1.12s cubic-bezier(.16,.8
   if(el)ReactDOM.createRoot(el).render(h(App));
 })();
 </script>
-</body>
+<!-- Meta Pixel portfolio click tracking --><script>(function(){if(window.__portfolioClickInstalled)return;window.__portfolioClickInstalled=true;var last={};document.addEventListener('click',function(e){if(!e.isTrusted)return;var el=e.target&&e.target.closest?e.target.closest('a,button,.btn,.float-cta'):null;if(!el)return;if(el.closest&&el.closest('form')&&el.type==='submit')return;var href=el.href||el.getAttribute('href')||'';var text=(el.innerText||el.textContent||el.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,100);var isContact=/^(mailto:|tel:)/i.test(href)||/wa\.me/i.test(href);var isCTA=(el.classList&&(el.classList.contains('btn')||el.classList.contains('float-cta')))||el.tagName==='BUTTON';if(!isContact&&!isCTA)return;var now=Date.now();var key=(isContact?'Contact':'CTAClick')+'|'+text+'|'+href;if(last[key]&&now-last[key]<600)return;last[key]=now;if(typeof fbq!=='function')return;var params={site:'portfolio',button_text:text,destination:href};var eid=window.__portfolioEventId?window.__portfolioEventId(isContact?'portfolio-contact':'portfolio-cta'):undefined;if(isContact){fbq('track','Contact',params,{eventID:eid});}else{fbq('trackCustom','CTAClick',params,{eventID:eid});}},true);})();</script></body>
 </html>
